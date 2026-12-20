@@ -73,12 +73,12 @@ africa-terraform-config/
 
 ### Phase 1 — AWS Network Module (`modules/aws/network`)
 
-- [ ] 1.1 VPC with DNS support; public/private/database subnets across multiple AZs
-- [ ] 1.2 Internet gateway, NAT gateway (single vs per-AZ option), route tables
-- [ ] 1.3 Baseline security groups (web, app, database tiers)
-- [ ] 1.4 Optional VPC endpoints (S3, SSM) for private connectivity
-- [ ] 1.5 `variables.tf` with validation, `outputs.tf`, module `README.md`
-- [ ] 1.6 `terraform fmt` / `validate` clean
+- [x] 1.1 VPC with DNS support; public/private/database subnets across multiple AZs
+- [x] 1.2 Internet gateway, NAT gateway (single vs per-AZ option), route tables
+- [x] 1.3 Baseline security groups (web, app, database tiers)
+- [x] 1.4 Optional VPC endpoints (S3, SSM) for private connectivity
+- [x] 1.5 `variables.tf` with validation, `outputs.tf`, module `README.md`
+- [x] 1.6 `terraform fmt` / `validate` clean
 
 ### Phase 2 — Azure Network Module (`modules/azure/network`)
 
@@ -168,7 +168,7 @@ africa-terraform-config/
 | Phase | Status |
 |---|---|
 | 0 — Project Foundation | Complete |
-| 1 — AWS Network Module | Not started |
+| 1 — AWS Network Module | Complete |
 | 2 — Azure Network Module | Not started |
 | 3 — AWS Compute Modules | Not started |
 | 4 — Azure Compute Modules | Not started |
