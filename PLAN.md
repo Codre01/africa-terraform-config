@@ -82,12 +82,12 @@ africa-terraform-config/
 
 ### Phase 2 — Azure Network Module (`modules/azure/network`)
 
-- [ ] 2.1 Resource group, VNet, public/private/database subnets across availability zones
-- [ ] 2.2 Baseline NSGs (web, app, database tiers) with association rules
-- [ ] 2.3 NAT gateway / outbound rules, route tables
-- [ ] 2.4 Private DNS zones for PaaS and private endpoints
-- [ ] 2.5 `variables.tf` with validation, `outputs.tf`, module `README.md`
-- [ ] 2.6 `terraform fmt` / `validate` clean
+- [x] 2.1 Resource group, VNet, public/private/database subnets across availability zones
+- [x] 2.2 Baseline NSGs (web, app, database tiers) with association rules
+- [x] 2.3 NAT gateway / outbound rules, route tables
+- [x] 2.4 Private DNS zones for PaaS and private endpoints
+- [x] 2.5 `variables.tf` with validation, `outputs.tf`, module `README.md`
+- [x] 2.6 `terraform fmt` / `validate` clean
 
 ### Phase 3 — AWS Compute Modules
 
@@ -169,7 +169,7 @@ africa-terraform-config/
 |---|---|
 | 0 — Project Foundation | Complete |
 | 1 — AWS Network Module | Complete |
-| 2 — Azure Network Module | Not started |
+| 2 — Azure Network Module | Complete |
 | 3 — AWS Compute Modules | Not started |
 | 4 — Azure Compute Modules | Not started |
 | 5 — Data & Storage Modules | Not started |
