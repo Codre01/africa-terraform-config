@@ -1,0 +1,93 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write # push VERSION/CHANGELOG update and create the release
+
+jobs:
+  release:
+    name: tag -> version bump + changelog + GitHub release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history for changelog generation
+
+      - name: Validate tag and resolve versions
+        id: meta
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Tag $TAG is not a valid semver tag (vX.Y.Z)" >&2
+            exit 1
+          fi
+          PREVIOUS=$(git tag --sort=-v:refname | grep -v "^${TAG}$" | head -n 1 || true)
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "previous=${PREVIOUS:-none}" >> "$GITHUB_OUTPUT"
+
+      - name: Generate changelog entry from Conventional Commits
+        id: changelog
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+          PREVIOUS: ${{ steps.meta.outputs.previous }}
+        run: |
+          RANGE="${PREVIOUS}..${TAG}"
+          if [ "$PREVIOUS" = "none" ]; then RANGE="${TAG}"; fi
+          {
+            echo "## ${TAG#v} ($(date +%Y-%m-%d))"
+            echo ""
+            for type in feat fix docs test chore refactor perf ci build; do
+              entries=$(git log "$RANGE" --no-merges --format="%s" | grep -iE "^${type}(\([^)]*\))?!?: " || true)
+              if [ -n "$entries" ]; then
+                echo "### $(echo "$type" | sed 's/./\U&/')"
+                echo ""
+                echo "$entries" | sed 's/^[^:]*: /- /'
+                echo ""
+              fi
+            done
+          } > entry.md
+          cat entry.md
+          echo "entry<<EOF" >> "$GITHUB_OUTPUT"
+          cat entry.md >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+
+      - name: Bump VERSION and prepend CHANGELOG entry
+        run: |
+          echo "${{ steps.meta.outputs.version }}" > VERSION
+          python3 - <<'EOF'
+          entry = open("entry.md").read()
+          try:
+              changelog = open("CHANGELOG.md").read()
+          except FileNotFoundError:
+              changelog = "# Changelog\n\nAll notable changes are recorded here. Entries are prepended by the Release workflow on tag push.\n"
+          marker = "## Unreleased"
+          if marker in changelog:
+              changelog = changelog.replace(marker, entry.rstrip() + "\n\n" + marker, 1)
+          else:
+              changelog = changelog.rstrip() + "\n\n" + entry
+          open("CHANGELOG.md", "w").write(changelog)
+          EOF
+
+      - name: Commit version bump and changelog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add VERSION CHANGELOG.md
+          git commit -m "chore(release): ${{ steps.meta.outputs.tag }} version bump and changelog" || echo "nothing to commit"
+          git push origin HEAD:main
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          gh release create "$TAG" \
+            --title "$TAG" \
+            --notes-file entry.md \
+            --verify-tag

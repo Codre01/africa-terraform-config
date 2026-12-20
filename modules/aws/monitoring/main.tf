@@ -30,6 +30,9 @@ resource "aws_s3_bucket_versioning" "cloudtrail" {
   }
 }
 
+# SSE-S3 (AES256) is the documented baseline in docs/encryption-baseline.md;
+# a customer-managed KMS key can be added for compliance workloads.
+# tfsec:ignore:aws-s3-encryption-customer-key -- SSE-S3 baseline, see above.
 resource "aws_s3_bucket_server_side_encryption_configuration" "cloudtrail" {
   count = var.enable_cloudtrail ? 1 : 0
 
@@ -157,6 +160,9 @@ resource "aws_iam_role_policy" "cloudtrail_logs" {
   policy = data.aws_iam_policy_document.cloudtrail_logs[0].json
 }
 
+# Log files inherit the bucket's SSE-S3 (AES256) baseline documented in
+# docs/encryption-baseline.md; set kms_key_id for KMS-encrypted trails.
+# tfsec:ignore:aws-cloudtrail-enable-at-rest-encryption -- SSE-S3 baseline, see above.
 resource "aws_cloudtrail" "this" {
   count = var.enable_cloudtrail ? 1 : 0
 
@@ -214,6 +220,12 @@ data "aws_iam_policy_document" "alarm_topic" {
 resource "aws_sns_topic" "alarms" {
   name   = "${var.name}-alarms"
   policy = data.aws_iam_policy_document.alarm_topic.json
+
+  # Encryption at rest with the AWS managed SNS key (no extra cost or key
+  # management overhead); substitute a customer-managed CMK for compliance
+  # workloads.
+  # tfsec:ignore:aws-sns-topic-encryption-use-cmk -- AWS managed key, see above.
+  kms_master_key_id = "alias/aws/sns"
 
   tags = local.tags
 }

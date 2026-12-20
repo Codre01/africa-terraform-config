@@ -2,12 +2,18 @@ locals {
   tags = merge(var.tags, { Region = var.location })
 }
 
+# API server authorized IP ranges are not modeled by this module; use a
+# private cluster or front the API with a restricted load balancer for
+# strict setups.
+# tfsec:ignore:azure-container-limit-authorized-ips -- not modeled, see above.
 resource "azurerm_kubernetes_cluster" "this" {
   name                = var.name
   location            = var.location
   resource_group_name = var.resource_group_name
   dns_prefix          = var.name
   kubernetes_version  = var.kubernetes_version
+
+  role_based_access_control_enabled = true
 
   default_node_pool {
     name                 = "system"

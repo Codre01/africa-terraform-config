@@ -136,10 +136,10 @@ africa-terraform-config/
 
 ### Phase 9 — CI/CD Pipelines (GitHub Actions)
 
-- [ ] 9.1 PR pipeline: `terraform fmt -check`, `validate`, `tflint` for every module
-- [ ] 9.2 Security scanning: tfsec and Checkov on all modules
-- [ ] 9.3 Plan-on-PR for examples using OIDC federation (no stored cloud secrets)
-- [ ] 9.4 Release workflow: tag push → version bump → changelog entry
+- [x] 9.1 PR pipeline: `terraform fmt -check`, `validate`, `tflint` for every module
+- [x] 9.2 Security scanning: tfsec and Checkov on all modules
+- [x] 9.3 Plan-on-PR for examples using OIDC federation (no stored cloud secrets)
+- [x] 9.4 Release workflow: tag push → version bump → changelog entry
 
 ### Phase 10 — Testing & Quality Gates
 
@@ -176,7 +176,7 @@ africa-terraform-config/
 | 6 — Monitoring & Security Baseline | Complete |
 | 7 — Multi-Region & Failover | Complete |
 | 8 — Example Environments | Complete |
-| 9 — CI/CD Pipelines | Not started |
+| 9 — CI/CD Pipelines | Complete |
 | 10 — Testing & Quality Gates | Not started |
 | 11 — Documentation & Release | Not started |
 

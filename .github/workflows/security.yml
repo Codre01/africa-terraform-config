@@ -1,0 +1,65 @@
+name: Security Scan
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Weekly re-scan: new tfsec/Checkov rules land regularly.
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  tfsec:
+    name: tfsec — modules and examples
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Docker keeps the scanner version independent of third-party actions.
+      # Pin the image tag when you want reproducible scans.
+      - name: tfsec (block on HIGH and above)
+        # tfsec accepts a single target directory per run.
+        run: |
+          for target in ./modules ./examples; do
+            docker run --rm \
+              -v "$GITHUB_WORKSPACE:/src" \
+              -w /src \
+              aquasec/tfsec:v1.28 \
+              --minimum-severity HIGH \
+              "$target"
+          done
+
+  checkov:
+    name: Checkov — modules and examples
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Soft-fail while the baseline is being adopted: results are posted to
+      # the job summary and uploaded as an artifact. Flip --soft-fail to make
+      # Checkov blocking once the flagged items are resolved or skipped with
+      # inline suppressions (see docs/ci-cd.md).
+      - name: checkov (soft-fail, report only)
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/src" \
+            -w /src \
+            bridgecrew/checkov:3 \
+            -d /src/modules /src/examples \
+            --framework terraform \
+            --compact \
+            --soft-fail \
+            --output cli \
+            --output json \
+            --output-file-path /src/console,checkov-report.json || true
+
+      - name: Upload Checkov report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checkov-report
+          path: checkov-report.json
+          retention-days: 14

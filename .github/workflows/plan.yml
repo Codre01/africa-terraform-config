@@ -1,0 +1,142 @@
+name: Plan on PR
+
+on:
+  pull_request:
+    paths:
+      - "modules/**"
+      - "examples/**"
+      - ".github/workflows/plan.yml"
+
+# OIDC federation: no cloud credentials are stored in GitHub. Each job is
+# inert until the repository variables below are set — see docs/ci-cd.md for
+# the one-time cloud-side setup (IAM OIDC provider / Entra federated credential).
+permissions:
+  id-token: write # required for OIDC token exchange
+  contents: read
+  pull-requests: write # plan output comment
+
+env:
+  TF_IN_AUTOMATION: true
+  TF_INPUT: false
+
+jobs:
+  plan-aws:
+    name: plan (AWS) — ${{ matrix.dir }}
+    if: vars.AWS_PLAN_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dir:
+          - examples/aws/vm-stack
+          - examples/aws/kubernetes-stack
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read Terraform version
+        id: version
+        run: echo "version=$(cat .terraform-version)" >> "$GITHUB_OUTPUT"
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ steps.version.outputs.version }}
+
+      - name: Assume AWS role via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_PLAN_REGION || 'af-south-1' }}
+          role-session-name: github-actions-plan
+
+      - name: init (local state — PR plans never touch remote state)
+        working-directory: ${{ matrix.dir }}
+        run: terraform init -backend=false -input=false
+
+      - name: plan (dev environment)
+        id: plan
+        working-directory: ${{ matrix.dir }}
+        run: |
+          terraform plan -var-file=environments/dev.tfvars -no-color -out=plan.tfplan > plan.txt
+          echo "plan<<EOF" >> "$GITHUB_OUTPUT"
+          cat plan.txt >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+
+      - name: Comment plan on PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const output = `${{ steps.plan.outputs.plan }}`;
+            const body = `### Terraform plan (AWS) — \`${{ matrix.dir }}\`` +
+              `\n\nPlanned against local state with the dev tfvars.\n\n` +
+              `<details><summary>Show plan</summary>\n\n\`\`\`\n${output.slice(-60000)}\n\`\`\`\n\n</details>`;
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: body
+            });
+
+  plan-azure:
+    name: plan (Azure) — ${{ matrix.dir }}
+    if: vars.AZURE_PLAN_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dir:
+          - examples/azure/vm-stack
+          - examples/azure/kubernetes-stack
+          - examples/azure/paas-stack
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read Terraform version
+        id: version
+        run: echo "version=$(cat .terraform-version)" >> "$GITHUB_OUTPUT"
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ steps.version.outputs.version }}
+
+      - name: Azure login via OIDC (federated credential, no secret)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_PLAN_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_PLAN_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_PLAN_SUBSCRIPTION_ID }}
+
+      - name: init (local state — PR plans never touch remote state)
+        working-directory: ${{ matrix.dir }}
+        run: terraform init -backend=false -input=false
+
+      - name: plan (dev environment)
+        id: plan
+        working-directory: ${{ matrix.dir }}
+        env:
+          # Sensitive required inputs get ephemeral dummy values: plan never
+          # applies, so no real secret is needed or stored. To use a real
+          # (public) SSH key, set the AZURE_PLAN_SSH_KEY variable.
+          TF_VAR_admin_ssh_key: ${{ vars.AZURE_PLAN_SSH_KEY || 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE9pY2VkZXZwbGFuZ2l0aHViYWN0aW9ucyBwbGFuIG9uIFBS ci@example.com' }}
+          TF_VAR_db_administrator_password: ci-plan-dummy-password-not-used
+        run: |
+          terraform plan -var-file=environments/dev.tfvars -no-color -out=plan.tfplan > plan.txt
+          echo "plan<<EOF" >> "$GITHUB_OUTPUT"
+          cat plan.txt >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+
+      - name: Comment plan on PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const output = `${{ steps.plan.outputs.plan }}`;
+            const body = `### Terraform plan (Azure) — \`${{ matrix.dir }}\`` +
+              `\n\nPlanned against local state with the dev tfvars.\n\n` +
+              `<details><summary>Show plan</summary>\n\n\`\`\`\n${output.slice(-60000)}\n\`\`\`\n\n</details>`;
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: body
+            });

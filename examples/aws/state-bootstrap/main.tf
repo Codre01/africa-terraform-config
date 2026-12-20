@@ -14,6 +14,9 @@ resource "aws_s3_bucket_versioning" "state" {
   }
 }
 
+# SSE-S3 (AES256) is sufficient for state files; add a customer-managed KMS
+# key for compliance workloads.
+# tfsec:ignore:aws-s3-encryption-customer-key -- SSE-S3 baseline, see above.
 resource "aws_s3_bucket_server_side_encryption_configuration" "state" {
   bucket = aws_s3_bucket.state.id
 
@@ -55,6 +58,10 @@ resource "aws_dynamodb_table" "locks" {
   attribute {
     name = "LockID"
     type = "S"
+  }
+
+  server_side_encryption {
+    enabled = true
   }
 
   tags = var.tags

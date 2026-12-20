@@ -27,9 +27,13 @@ resource "aws_vpc" "this" {
 resource "aws_subnet" "public" {
   count = var.az_count
 
-  vpc_id                  = aws_vpc.this.id
-  availability_zone       = local.azs[count.index]
-  cidr_block              = local.public_subnets[count.index]
+  vpc_id            = aws_vpc.this.id
+  availability_zone = local.azs[count.index]
+  cidr_block        = local.public_subnets[count.index]
+  # Public subnets host internet-facing resources (NAT gateways, ALB nodes)
+  # that require public IPs; private and database subnets do not map public
+  # IPs.
+  # tfsec:ignore:aws-ec2-no-public-ip-subnet -- intentional public subnet, see above.
   map_public_ip_on_launch = true
 
   tags = merge(local.tags, {

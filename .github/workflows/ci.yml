@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  TF_IN_AUTOMATION: true
+  TF_INPUT: false
+
+jobs:
+  fmt:
+    name: fmt -check (whole repo)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read Terraform version
+        id: version
+        run: echo "version=$(cat .terraform-version)" >> "$GITHUB_OUTPUT"
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ steps.version.outputs.version }}
+
+      - name: terraform fmt -check -recursive
+        run: terraform fmt -check -recursive -diff
+
+  validate:
+    name: validate / tflint — ${{ matrix.dir }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dir:
+          # Every module
+          - modules/aws/compute-vm
+          - modules/aws/database
+          - modules/aws/kubernetes
+          - modules/aws/monitoring
+          - modules/aws/network
+          - modules/aws/paas
+          - modules/aws/storage
+          - modules/azure/compute-vm
+          - modules/azure/database
+          - modules/azure/kubernetes
+          - modules/azure/monitoring
+          - modules/azure/network
+          - modules/azure/paas
+          - modules/azure/storage
+          # Every example stack
+          - examples/aws/vm-stack
+          - examples/aws/kubernetes-stack
+          - examples/aws/state-bootstrap
+          - examples/aws/multi-region
+          - examples/azure/vm-stack
+          - examples/azure/kubernetes-stack
+          - examples/azure/paas-stack
+          - examples/azure/state-bootstrap
+          - examples/azure/multi-region
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read Terraform version
+        id: version
+        run: echo "version=$(cat .terraform-version)" >> "$GITHUB_OUTPUT"
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ steps.version.outputs.version }}
+
+      - uses: terraform-linters/setup-tflint@v4
+
+      - name: init (backend disabled)
+        working-directory: ${{ matrix.dir }}
+        run: terraform init -backend=false -input=false
+
+      - name: validate
+        working-directory: ${{ matrix.dir }}
+        run: terraform validate
+
+      - name: tflint
+        working-directory: ${{ matrix.dir }}
+        run: tflint --config "$GITHUB_WORKSPACE/.tflint.hcl" --format compact

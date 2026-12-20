@@ -13,6 +13,9 @@ resource "aws_security_group" "web" {
     from_port   = 80
     to_port     = 80
     protocol    = "tcp"
+    # The web tier is the public entry point; sources are restricted by
+    # var.web_ingress_cidrs (default "0.0.0.0/0", override per deployment).
+    # tfsec:ignore:aws-ec2-no-public-ingress-sgr -- intentional web tier, see above.
     cidr_blocks = var.web_ingress_cidrs
   }
 
@@ -21,6 +24,7 @@ resource "aws_security_group" "web" {
     from_port   = 443
     to_port     = 443
     protocol    = "tcp"
+    # tfsec:ignore:aws-ec2-no-public-ingress-sgr -- see the HTTP rule above.
     cidr_blocks = var.web_ingress_cidrs
   }
 
@@ -29,6 +33,10 @@ resource "aws_security_group" "web" {
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
+    # Outbound via the NAT gateway is required for patching and package
+    # downloads; the database tier's egress can be removed in a wrapper for
+    # strict setups.
+    # tfsec:ignore:aws-ec2-no-public-egress-sgr -- intentional outbound, see above.
     cidr_blocks = ["0.0.0.0/0"]
   }
 
@@ -53,6 +61,9 @@ resource "aws_security_group" "app" {
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
+    # Outbound via the NAT gateway (patching, package downloads); restrict in
+    # a wrapper for strict setups.
+    # tfsec:ignore:aws-ec2-no-public-egress-sgr -- intentional outbound, see above.
     cidr_blocks = ["0.0.0.0/0"]
   }
 
@@ -77,6 +88,9 @@ resource "aws_security_group" "database" {
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
+    # Outbound via the NAT gateway; remove this rule in a wrapper for
+    # isolated database tiers.
+    # tfsec:ignore:aws-ec2-no-public-egress-sgr -- intentional outbound, see above.
     cidr_blocks = ["0.0.0.0/0"]
   }
 

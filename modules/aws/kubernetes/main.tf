@@ -28,15 +28,23 @@ resource "aws_iam_role_policy_attachment" "cluster_policy" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
 }
 
+# KMS envelope encryption of secrets is optional hardening, documented in
+# docs/encryption-baseline.md (add a KMS key + encryption_config if required
+# by compliance).
+# tfsec:ignore:aws-eks-encrypt-secrets -- optional hardening, see above.
 resource "aws_eks_cluster" "this" {
   name     = var.name
   version  = var.kubernetes_version
   role_arn = aws_iam_role.cluster.arn
 
+  # The public endpoint uses the AWS default CIDR; set
+  # endpoint_public_access = false for private-only clusters.
+  # tfsec:ignore:aws-eks-no-public-cluster-access-to-cidr -- default public endpoint, see above.
   vpc_config {
     subnet_ids              = var.subnet_ids
     endpoint_private_access = var.endpoint_private_access
-    endpoint_public_access  = var.endpoint_public_access
+    # tfsec:ignore:aws-eks-no-public-cluster-access -- see above.
+    endpoint_public_access = var.endpoint_public_access
   }
 
   enabled_cluster_log_types = var.enabled_log_types

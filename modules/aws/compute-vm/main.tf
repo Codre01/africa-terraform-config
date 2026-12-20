@@ -114,12 +114,18 @@ resource "aws_launch_template" "this" {
   tags = local.tags
 }
 
+# The ALB is the public entry point of the web tier; inbound access is
+# restricted by the web security group (var.web_ingress_cidrs in the network
+# module).
 resource "aws_lb" "this" {
-  name               = substr("${var.name}-alb", 0, 32)
+  name = substr("${var.name}-alb", 0, 32)
+  # tfsec:ignore:aws-elb-alb-not-public -- intentional public web tier, see above.
   internal           = false
   load_balancer_type = "application"
   security_groups    = [var.web_security_group_id]
   subnets            = var.alb_subnet_ids
+
+  drop_invalid_header_fields = true
 
   tags = local.tags
 }
@@ -140,10 +146,13 @@ resource "aws_lb_target_group" "this" {
   tags = local.tags
 }
 
+# Plain HTTP is the quickstart default; when var.certificate_arn is set this
+# listener only redirects to the HTTPS listener below.
 resource "aws_lb_listener" "http" {
   load_balancer_arn = aws_lb.this.arn
   port              = 80
-  protocol          = "HTTP"
+  # tfsec:ignore:aws-elb-http-not-used -- intentional quickstart default, see above.
+  protocol = "HTTP"
 
   default_action {
     type             = var.certificate_arn == null ? "forward" : "redirect"
