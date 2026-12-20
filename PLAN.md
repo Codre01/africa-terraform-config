@@ -143,10 +143,10 @@ africa-terraform-config/
 
 ### Phase 10 — Testing & Quality Gates
 
-- [ ] 10.1 Terratest suite for AWS network and compute modules
-- [ ] 10.2 Terratest suite for Azure network and compute modules
-- [ ] 10.3 CI runs tests on every PR; branch protection rules documented
-- [ ] 10.4 Coverage report: which modules have tests, examples, and docs
+- [x] 10.1 Terratest suite for AWS network and compute modules
+- [x] 10.2 Terratest suite for Azure network and compute modules
+- [x] 10.3 CI runs tests on every PR; branch protection rules documented
+- [x] 10.4 Coverage report: which modules have tests, examples, and docs
 
 ### Phase 11 — Documentation, Release & Community
 
@@ -177,7 +177,7 @@ africa-terraform-config/
 | 7 — Multi-Region & Failover | Complete |
 | 8 — Example Environments | Complete |
 | 9 — CI/CD Pipelines | Complete |
-| 10 — Testing & Quality Gates | Not started |
+| 10 — Testing & Quality Gates | Complete |
 | 11 — Documentation & Release | Not started |
 
 Update this table and the ticket checkboxes as phases complete; each completed phase corresponds to one git commit.

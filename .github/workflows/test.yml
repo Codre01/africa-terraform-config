@@ -1,0 +1,114 @@
+name: Tests
+
+on:
+  pull_request:
+    paths:
+      - "tests/**"
+      - "modules/**"
+      - ".github/workflows/test.yml"
+  # Full deployment tests run manually only — they create real, billable
+  # cloud resources and need a write-capable cloud role (see docs/testing.md).
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  TF_IN_AUTOMATION: true
+  TF_INPUT: false
+
+jobs:
+  compile:
+    name: compile and vet terratest suites
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: tests/go.mod
+          cache-dependency-path: tests/go.sum
+
+      - name: go build
+        working-directory: tests
+        run: go build ./...
+
+      - name: go vet
+        working-directory: tests
+        run: go vet ./...
+
+      # Without cloud credentials every deployment test skips cleanly, so
+      # this verifies the skip logic and compiles the assertions on every PR.
+      - name: go test (skips without cloud credentials)
+        working-directory: tests
+        run: go test ./... -count=1 -v
+
+  integration-aws:
+    name: integration tests (AWS) — manual dispatch only
+    if: github.event_name == 'workflow_dispatch' && vars.AWS_TEST_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: tests/go.mod
+          cache-dependency-path: tests/go.sum
+
+      - name: Read Terraform version
+        id: version
+        run: echo "version=$(cat .terraform-version)" >> "$GITHUB_OUTPUT"
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ steps.version.outputs.version }}
+
+      - name: Assume AWS test role via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_TEST_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_TEST_REGION || 'af-south-1' }}
+          role-session-name: github-actions-terratest
+
+      - name: go test ./aws/...
+        working-directory: tests
+        run: go test ./aws/... -count=1 -v -timeout 45m
+
+  integration-azure:
+    name: integration tests (Azure) — manual dispatch only
+    if: github.event_name == 'workflow_dispatch' && vars.AZURE_TEST_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: tests/go.mod
+          cache-dependency-path: tests/go.sum
+
+      - name: Read Terraform version
+        id: version
+        run: echo "version=$(cat .terraform-version)" >> "$GITHUB_OUTPUT"
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ steps.version.outputs.version }}
+
+      - name: Azure login via OIDC (federated credential, no secret)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_TEST_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TEST_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_TEST_SUBSCRIPTION_ID }}
+
+      - name: go test ./azure/...
+        working-directory: tests
+        env:
+          ARM_USE_OIDC: "true"
+        run: go test ./azure/... -count=1 -v -timeout 45m

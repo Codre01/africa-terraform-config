@@ -149,3 +149,27 @@ Notes:
   post-release commit to fast-forward cleanly.
 - `CHANGELOG.md` and the semantic versioning policy are fleshed out in
   Phase 11; the workflow only relies on the `## Unreleased` marker.
+
+## Branch protection (recommended settings for `main`)
+
+Configure under Settings → Branches → `main`:
+
+| Setting | Recommended value |
+|---|---|
+| Require a pull request before merging | on, 1 approval |
+| Dismiss stale pull request approvals when new commits are pushed | on |
+| Require status checks to pass before merging | on — require these checks: `fmt -check (whole repo)`, every `validate / tflint` matrix leg, `tfsec — modules and examples`, `compile and vet terratest suites` |
+| Require branches to be up to date before merging | on |
+| Require linear history | on (matches the one-commit-per-phase policy) |
+| Do not allow bypassing the above | on for everyone except a break-glass admin |
+
+Notes:
+
+- The `validate / tflint` matrix legs appear as individual checks; require
+  them all, or use a ruleset with a wildcard on the check name.
+- `plan.yml` and the integration legs of `test.yml` are **not** required
+  checks: they are inert until OIDC variables are configured, and the
+  integration tests only run on manual dispatch (see `docs/testing.md`).
+- The release workflow commits `VERSION`/`CHANGELOG.md` to `main` directly;
+  if branch protection blocks the GitHub Actions bot, apply that update via
+  a PR instead (see the release workflow notes above).
