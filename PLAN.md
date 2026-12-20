@@ -98,10 +98,10 @@ africa-terraform-config/
 
 ### Phase 4 — Azure Compute Modules
 
-- [ ] 4.1 `modules/azure/compute-vm`: VM Scale Set + Load Balancer, managed identity
-- [ ] 4.2 `modules/azure/kubernetes`: AKS cluster + node pools, Azure CNI, workload identity
-- [ ] 4.3 `modules/azure/paas`: App Service plan + web app with VNet integration
-- [ ] 4.4 Each module: validated variables, outputs, README, usage example
+- [x] 4.1 `modules/azure/compute-vm`: VM Scale Set + Load Balancer, managed identity
+- [x] 4.2 `modules/azure/kubernetes`: AKS cluster + node pools, Azure CNI, workload identity
+- [x] 4.3 `modules/azure/paas`: App Service plan + web app with VNet integration
+- [x] 4.4 Each module: validated variables, outputs, README, usage example
 
 ### Phase 5 — Data & Storage Modules
 
@@ -171,7 +171,7 @@ africa-terraform-config/
 | 1 — AWS Network Module | Complete |
 | 2 — Azure Network Module | Complete |
 | 3 — AWS Compute Modules | Complete |
-| 4 — Azure Compute Modules | Not started |
+| 4 — Azure Compute Modules | Complete |
 | 5 — Data & Storage Modules | Not started |
 | 6 — Monitoring & Security Baseline | Not started |
 | 7 — Multi-Region & Failover | Not started |
