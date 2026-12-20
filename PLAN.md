@@ -128,11 +128,11 @@ africa-terraform-config/
 
 ### Phase 8 — Example Environments
 
-- [ ] 8.1 `examples/aws/`: dev, staging, prod (VM-based stack)
-- [ ] 8.2 `examples/aws/`: Kubernetes stack example
-- [ ] 8.3 `examples/azure/`: dev, staging, prod (VM-based stack)
-- [ ] 8.4 `examples/azure/`: Kubernetes and PaaS stack examples
-- [ ] 8.5 Remote state backends (S3 + DynamoDB locking / Azure Blob + lease locking)
+- [x] 8.1 `examples/aws/`: dev, staging, prod (VM-based stack)
+- [x] 8.2 `examples/aws/`: Kubernetes stack example
+- [x] 8.3 `examples/azure/`: dev, staging, prod (VM-based stack)
+- [x] 8.4 `examples/azure/`: Kubernetes and PaaS stack examples
+- [x] 8.5 Remote state backends (S3 + DynamoDB locking / Azure Blob + lease locking)
 
 ### Phase 9 — CI/CD Pipelines (GitHub Actions)
 
@@ -175,7 +175,7 @@ africa-terraform-config/
 | 5 — Data & Storage Modules | Complete |
 | 6 — Monitoring & Security Baseline | Complete |
 | 7 — Multi-Region & Failover | Complete |
-| 8 — Example Environments | Not started |
+| 8 — Example Environments | Complete |
 | 9 — CI/CD Pipelines | Not started |
 | 10 — Testing & Quality Gates | Not started |
 | 11 — Documentation & Release | Not started |
