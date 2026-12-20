@@ -1,5 +1,7 @@
+data "aws_region" "current" {}
+
 locals {
-  tags = var.tags
+  tags = merge(var.tags, { Region = data.aws_region.current.region })
 }
 
 resource "aws_db_subnet_group" "this" {

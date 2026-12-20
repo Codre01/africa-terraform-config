@@ -90,7 +90,7 @@ eb deploy
 | `min_instances` / `max_instances` | `number` | `2` / `4` | Autoscaling bounds (LoadBalanced only) |
 | `app_port` | `number` | `5000` | App port, exported as `PORT` |
 | `health_check_path` | `string` | `"/"` | Health check path |
-| `tags` | `map(string)` | `{}` | Additional tags |
+| `tags` | `map(string)` | `{}` | Required: Environment, Project, Owner (Region auto-applied) |
 
 ## Outputs
 

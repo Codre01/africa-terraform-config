@@ -106,7 +106,7 @@ base64-encoded) and `custom_data_vars`. The template always receives `name`,
 | `custom_data_template_file` | `string` | `null` | Custom cloud-init template path |
 | `custom_data_vars` | `map(string)` | `{}` | Extra template variables |
 | `upgrade_mode` | `string` | `"Manual"` | `Manual`, `Automatic`, or `Rolling` |
-| `tags` | `map(string)` | `{}` | Tags |
+| `tags` | `map(string)` | `{}` | Required: Environment, Project, Owner (Region auto-applied) |
 
 ## Outputs
 

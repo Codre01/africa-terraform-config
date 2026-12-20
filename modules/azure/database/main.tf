@@ -6,7 +6,7 @@ locals {
     local.is_postgres ? "B_Standard_B1ms" : "B_Standard_B1s"
   )
 
-  tags = var.tags
+  tags = merge(var.tags, { Region = var.location })
 
   # The two engine resources have different schemas; try() picks whichever
   # one exists for outputs and firewall wiring.

@@ -39,6 +39,10 @@ Every module under `modules/` must include:
 - `README.md` — usage example, input/output tables, and design notes.
 - Sensible, secure defaults (encryption on, public access off, least privilege).
 - Regions are always inputs, never hardcoded.
+- `tags` variables validate the required keys `Environment`, `Project`, and
+  `Owner`, and modules auto-apply the `Region` tag — see
+  [docs/tagging-strategy.md](docs/tagging-strategy.md). New modules must
+  follow the same pattern.
 
 ## Reporting issues
 

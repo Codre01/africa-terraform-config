@@ -1,5 +1,7 @@
+data "aws_region" "current" {}
+
 locals {
-  tags = var.tags
+  tags = merge(var.tags, { Region = data.aws_region.current.region })
 }
 
 # Cluster IAM role.

@@ -113,11 +113,11 @@ africa-terraform-config/
 
 ### Phase 6 — Monitoring, Security & Compliance Baseline
 
-- [ ] 6.1 AWS `monitoring`: CloudWatch alarms/dashboards, CloudTrail, optional GuardDuty
-- [ ] 6.2 Azure `monitoring`: Azure Monitor / Log Analytics, activity log, optional Defender
-- [ ] 6.3 Encryption defaults (at rest and in transit) enforced across all modules
-- [ ] 6.4 Least-privilege IAM/RBAC baseline roles
-- [ ] 6.5 Tagging strategy (required tags: environment, region, project, owner)
+- [x] 6.1 AWS `monitoring`: CloudWatch alarms/dashboards, CloudTrail, optional GuardDuty
+- [x] 6.2 Azure `monitoring`: Azure Monitor / Log Analytics, activity log, optional Defender
+- [x] 6.3 Encryption defaults (at rest and in transit) enforced across all modules
+- [x] 6.4 Least-privilege IAM/RBAC baseline roles
+- [x] 6.5 Tagging strategy (required tags: environment, region, project, owner)
 
 ### Phase 7 — Multi-Region & Failover Patterns
 
@@ -173,7 +173,7 @@ africa-terraform-config/
 | 3 — AWS Compute Modules | Complete |
 | 4 — Azure Compute Modules | Complete |
 | 5 — Data & Storage Modules | Complete |
-| 6 — Monitoring & Security Baseline | Not started |
+| 6 — Monitoring & Security Baseline | Complete |
 | 7 — Multi-Region & Failover | Not started |
 | 8 — Example Environments | Not started |
 | 9 — CI/CD Pipelines | Not started |

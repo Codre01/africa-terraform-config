@@ -88,7 +88,7 @@ workloads can reach the instance.
 | `backup_retention_period` | `number` | `7` | Backup retention, 0-35 days |
 | `deletion_protection` | `bool` | `true` | Prevent accidental deletion |
 | `skip_final_snapshot` | `bool` | `false` | Skip final snapshot on destroy |
-| `tags` | `map(string)` | `{}` | Additional tags |
+| `tags` | `map(string)` | `{}` | Required: Environment, Project, Owner (Region auto-applied) |
 
 ## Outputs
 

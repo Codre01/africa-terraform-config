@@ -9,8 +9,9 @@ running in private subnets. Designed to wire directly into the outputs of the
 
 - Application load balancer across at least two AZs (public subnets)
 - Auto Scaling Group in private subnets with ELB health checks
-- Launch template with IMDSv2 enforced and latest Amazon Linux 2023 AMI
-  looked up automatically (or bring your own `ami_id`)
+- Launch template with IMDSv2 enforced, encrypted gp3 root volumes, and
+  latest Amazon Linux 2023 AMI looked up automatically (or bring your own
+  `ami_id`)
 - IAM instance profile with the SSM core policy attached, so instances are
   manageable via Session Manager with no public IPs and no open SSH
 - User-data templating: a default template starts a minimal HTTP server that
@@ -99,7 +100,7 @@ module "compute" {
 | `user_data_template_file` | `string` | `null` | Custom user-data template path |
 | `user_data_vars` | `map(string)` | `{}` | Extra template variables |
 | `additional_policy_arns` | `list(string)` | `[]` | Extra IAM policies for the instance role |
-| `tags` | `map(string)` | `{}` | Additional tags |
+| `tags` | `map(string)` | `{}` | Required: Environment, Project, Owner (Region auto-applied) |
 
 ## Outputs
 
@@ -107,6 +108,7 @@ module "compute" {
 |---|---|
 | `alb_dns_name` | ALB DNS name — point users or a Route 53 alias here |
 | `alb_arn` / `alb_zone_id` | ALB ARN and Route 53 zone ID |
+| `alb_arn_suffix` | ALB ARN suffix for CloudWatch alarm dimensions (monitoring module input) |
 | `target_group_arn` | Target group ARN |
 | `asg_name` | Auto Scaling Group name |
 | `launch_template_id` | Launch template ID |

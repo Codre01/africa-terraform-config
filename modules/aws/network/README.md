@@ -88,7 +88,7 @@ yields /24 subnets:
 | `web_ingress_cidrs` | `list(string)` | `["0.0.0.0/0"]` | CIDRs allowed to reach the web tier on 80/443 |
 | `app_port` | `number` | `8080` | App tier port, allowed from the web tier only |
 | `db_port` | `number` | `5432` | Database port, allowed from the app tier only |
-| `tags` | `map(string)` | `{}` | Additional tags for all resources |
+| `tags` | `map(string)` | `{}` | Required: Environment, Project, Owner (Region auto-applied) |
 
 ## Outputs
 

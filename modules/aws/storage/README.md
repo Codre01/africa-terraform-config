@@ -12,6 +12,7 @@ globally-unique names.
   KMS key via `kms_key_id`
 - All four public access block settings enabled — the bucket cannot be made
   public by accident
+- Bucket policy denies all non-TLS requests (encryption in transit enforced)
 - `force_destroy` off by default so production data survives `terraform destroy`
 
 ## Usage
@@ -55,7 +56,7 @@ module's free S3 gateway endpoint is enabled (default).
 | `name` | `string` | required | Bucket name prefix (lowercase, 3-50 chars) |
 | `force_destroy` | `bool` | `false` | Delete bucket even when non-empty |
 | `kms_key_id` | `string` | `null` | KMS key for aws:kms encryption; null = AES256 |
-| `tags` | `map(string)` | `{}` | Additional tags |
+| `tags` | `map(string)` | `{}` | Required: Environment, Project, Owner (Region auto-applied) |
 
 ## Outputs
 

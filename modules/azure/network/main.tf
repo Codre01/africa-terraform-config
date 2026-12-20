@@ -5,7 +5,7 @@ locals {
   private_subnet_cidr  = cidrsubnet(var.vnet_cidr, 8, 10)
   database_subnet_cidr = cidrsubnet(var.vnet_cidr, 8, 20)
 
-  tags = var.tags
+  tags = merge(var.tags, { Region = var.location })
 }
 
 resource "azurerm_resource_group" "this" {

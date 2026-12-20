@@ -1,5 +1,5 @@
 locals {
-  tags = var.tags
+  tags = merge(var.tags, { Region = var.location })
 
   # Derive the app NSG name from its ID to attach supplemental rules.
   # ID format: /subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Network/networkSecurityGroups/{name}

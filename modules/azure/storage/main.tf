@@ -1,5 +1,5 @@
 locals {
-  tags = var.tags
+  tags = merge(var.tags, { Region = var.location })
 }
 
 resource "azurerm_storage_account" "this" {

@@ -101,7 +101,7 @@ is a sensitive variable and never appears in logs.
 | `private_dns_zone_id` | `string` | `null` | Private DNS zone for private access |
 | `public_network_access_enabled` | `bool` | `true` | Public access when no delegated subnet |
 | `allowed_cidrs` | `list(string)` | `[]` | Firewall entries (IPs or CIDRs) for public access |
-| `tags` | `map(string)` | `{}` | Tags |
+| `tags` | `map(string)` | `{}` | Required: Environment, Project, Owner (Region auto-applied) |
 
 ## Outputs
 

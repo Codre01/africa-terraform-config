@@ -1,11 +1,13 @@
 data "aws_caller_identity" "current" {}
 
+data "aws_region" "current" {}
+
 locals {
   # Account ID suffix keeps bucket names unique within the account without
   # requiring globally-unique names from the caller.
   bucket_name = "${var.name}-${data.aws_caller_identity.current.account_id}"
 
-  tags = var.tags
+  tags = merge(var.tags, { Region = data.aws_region.current.region })
 }
 
 resource "aws_s3_bucket" "this" {
@@ -41,4 +43,31 @@ resource "aws_s3_bucket_public_access_block" "this" {
   block_public_policy     = true
   ignore_public_acls      = true
   restrict_public_buckets = true
+}
+
+# Deny all requests made over insecure (non-TLS) transport.
+data "aws_iam_policy_document" "deny_insecure_transport" {
+  statement {
+    sid    = "DenyInsecureTransport"
+    effect = "Deny"
+
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+
+    actions   = ["s3:*"]
+    resources = [aws_s3_bucket.this.arn, "${aws_s3_bucket.this.arn}/*"]
+
+    condition {
+      test     = "Bool"
+      variable = "aws:SecureTransport"
+      values   = ["false"]
+    }
+  }
+}
+
+resource "aws_s3_bucket_policy" "this" {
+  bucket = aws_s3_bucket.this.id
+  policy = data.aws_iam_policy_document.deny_insecure_transport.json
 }

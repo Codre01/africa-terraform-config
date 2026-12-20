@@ -140,7 +140,14 @@ variable "additional_policy_arns" {
 }
 
 variable "tags" {
-  description = "Additional tags to apply to all resources."
+  description = "Required tags. Must include Environment, Project, and Owner; the Region tag is applied automatically. See docs/tagging-strategy.md."
   type        = map(string)
   default     = {}
+
+  validation {
+    condition = alltrue([
+      for k in ["Environment", "Project", "Owner"] : contains(keys(var.tags), k)
+    ])
+    error_message = "tags must include the keys Environment, Project, and Owner (see docs/tagging-strategy.md)."
+  }
 }

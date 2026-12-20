@@ -83,7 +83,7 @@ aws eks update-kubeconfig --region af-south-1 --name myapp-prod
 | `node_min_size` / `node_desired_size` / `node_max_size` | `number` | `2` / `2` / `4` | Node group sizing |
 | `enable_irsa` | `bool` | `true` | Create the IAM OIDC provider for IRSA |
 | `addon_versions` | `map(string)` | `{}` | Pinned versions for core addons; unlisted addons get the AWS default |
-| `tags` | `map(string)` | `{}` | Additional tags |
+| `tags` | `map(string)` | `{}` | Required: Environment, Project, Owner (Region auto-applied) |
 
 ## Outputs
 

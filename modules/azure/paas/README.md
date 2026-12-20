@@ -86,7 +86,7 @@ For local development against this repository, use relative paths
 | `linux_fx_version` | `string` | `"PYTHON\|3.12"` | Runtime stack |
 | `app_settings` | `map(string)` | `{}` | App settings / environment variables |
 | `always_on` | `bool` | `true` | Avoid cold starts (Basic+ required) |
-| `tags` | `map(string)` | `{}` | Tags |
+| `tags` | `map(string)` | `{}` | Required: Environment, Project, Owner (Region auto-applied) |
 
 ## Outputs
 

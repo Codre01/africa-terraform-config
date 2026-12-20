@@ -1,3 +1,5 @@
+data "aws_region" "current" {}
+
 data "aws_ami" "amazon_linux" {
   count = var.ami_id == null ? 1 : 0
 
@@ -30,7 +32,7 @@ locals {
     )
   ))
 
-  tags = var.tags
+  tags = merge(var.tags, { Region = data.aws_region.current.region })
 }
 
 # Instance role: SSM core policy allows Session Manager access without
@@ -90,6 +92,16 @@ resource "aws_launch_template" "this" {
   metadata_options {
     http_endpoint = "enabled"
     http_tokens   = "required" # enforce IMDSv2
+  }
+
+  block_device_mappings {
+    device_name = "/dev/xvda"
+
+    ebs {
+      encrypted             = true
+      volume_type           = "gp3"
+      delete_on_termination = true
+    }
   }
 
   tag_specifications {

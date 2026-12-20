@@ -89,7 +89,7 @@ VNet yields /24 subnets:
 | `db_port` | `number` | `5432` | Database port, allowed from the app ASG only |
 | `enable_nat_gateway` | `bool` | `true` | NAT gateway with static public IP on the private subnet |
 | `private_dns_zones` | `list(string)` | `[]` | Private DNS zones to create and link to the VNet |
-| `tags` | `map(string)` | `{}` | Tags for all resources |
+| `tags` | `map(string)` | `{}` | Required: Environment, Project, Owner (Region auto-applied) |
 
 ## Outputs
 

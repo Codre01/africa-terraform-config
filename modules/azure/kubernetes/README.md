@@ -90,7 +90,7 @@ az aks get-credentials --resource-group <rg> --name myapp-prod
 | `network_plugin` | `string` | `"azure"` | `azure` (CNI) or `kubenet` |
 | `network_policy` | `string` | `"azure"` | `azure` or `calico` |
 | `log_analytics_workspace_id` | `string` | `null` | Enables the monitoring addon when set |
-| `tags` | `map(string)` | `{}` | Tags |
+| `tags` | `map(string)` | `{}` | Required: Environment, Project, Owner (Region auto-applied) |
 
 ## Outputs
 

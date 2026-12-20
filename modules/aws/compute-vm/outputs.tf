@@ -13,6 +13,11 @@ output "alb_zone_id" {
   value       = aws_lb.this.zone_id
 }
 
+output "alb_arn_suffix" {
+  description = "ARN suffix of the load balancer (e.g. app/myapp-alb/1234...), used as the LoadBalancer dimension in CloudWatch alarms — pass to the monitoring module."
+  value       = aws_lb.this.arn_suffix
+}
+
 output "target_group_arn" {
   description = "ARN of the target group instances register into."
   value       = aws_lb_target_group.this.arn

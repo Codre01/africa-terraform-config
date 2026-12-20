@@ -13,7 +13,7 @@ locals {
   private_subnets  = [for i in range(var.az_count) : cidrsubnet(var.vpc_cidr, 8, i + 10)]
   database_subnets = [for i in range(var.az_count) : cidrsubnet(var.vpc_cidr, 8, i + 20)]
 
-  tags = var.tags
+  tags = merge(var.tags, { Region = data.aws_region.current.region })
 }
 
 resource "aws_vpc" "this" {

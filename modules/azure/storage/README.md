@@ -80,7 +80,7 @@ account.
 | `enable_private_endpoint` | `bool` | `false` | Blob private endpoint + public access off |
 | `subnet_id` | `string` | `null` | PE subnet; required when private endpoint enabled |
 | `private_dns_zone_id` | `string` | `null` | `privatelink.blob.core.windows.net` zone ID |
-| `tags` | `map(string)` | `{}` | Tags |
+| `tags` | `map(string)` | `{}` | Required: Environment, Project, Owner (Region auto-applied) |
 
 ## Outputs
 

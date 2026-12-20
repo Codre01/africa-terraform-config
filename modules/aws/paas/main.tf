@@ -1,5 +1,7 @@
+data "aws_region" "current" {}
+
 locals {
-  tags = var.tags
+  tags = merge(var.tags, { Region = data.aws_region.current.region })
 
   common_settings = [
     { namespace = "aws:ec2:vpc", name = "VPCId", value = var.vpc_id, resource = "" },
