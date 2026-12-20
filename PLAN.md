@@ -121,10 +121,10 @@ africa-terraform-config/
 
 ### Phase 7 — Multi-Region & Failover Patterns
 
-- [ ] 7.1 Shared region-variable design used consistently across all modules
-- [ ] 7.2 AWS multi-region example (`af-south-1` primary + `eu-west-1` failover)
-- [ ] 7.3 Azure multi-region example (South Africa North primary + West Europe failover)
-- [ ] 7.4 Document latency from Lagos/Abuja to each region; DNS failover guidance (Route 53 / Traffic Manager)
+- [x] 7.1 Shared region-variable design used consistently across all modules
+- [x] 7.2 AWS multi-region example (`af-south-1` primary + `eu-west-1` failover)
+- [x] 7.3 Azure multi-region example (South Africa North primary + West Europe failover)
+- [x] 7.4 Document latency from Lagos/Abuja to each region; DNS failover guidance (Route 53 / Traffic Manager)
 
 ### Phase 8 — Example Environments
 
@@ -174,7 +174,7 @@ africa-terraform-config/
 | 4 — Azure Compute Modules | Complete |
 | 5 — Data & Storage Modules | Complete |
 | 6 — Monitoring & Security Baseline | Complete |
-| 7 — Multi-Region & Failover | Not started |
+| 7 — Multi-Region & Failover | Complete |
 | 8 — Example Environments | Not started |
 | 9 — CI/CD Pipelines | Not started |
 | 10 — Testing & Quality Gates | Not started |
