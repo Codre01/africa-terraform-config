@@ -64,12 +64,12 @@ africa-terraform-config/
 
 ### Phase 0 — Project Foundation
 
-- [ ] 0.1 Initialize git repository (`main` branch), root `.gitignore` for Terraform artifacts
-- [ ] 0.2 Add MIT `LICENSE`
-- [ ] 0.3 Add `README.md` skeleton (vision, quick-start placeholder, link to this plan)
-- [ ] 0.4 Add `CONTRIBUTING.md` (branch naming, commit style, PR process)
-- [ ] 0.5 Pin Terraform and provider versions (`required_version`, `required_providers`)
-- [ ] 0.6 Create directory skeleton (`modules/`, `examples/`, `tests/`, `docs/`, `.github/`)
+- [x] 0.1 Initialize git repository (`main` branch), root `.gitignore` for Terraform artifacts
+- [x] 0.2 Add MIT `LICENSE`
+- [x] 0.3 Add `README.md` skeleton (vision, quick-start placeholder, link to this plan)
+- [x] 0.4 Add `CONTRIBUTING.md` (branch naming, commit style, PR process)
+- [x] 0.5 Pin Terraform and provider versions (`required_version`, `required_providers`)
+- [x] 0.6 Create directory skeleton (`modules/`, `examples/`, `tests/`, `docs/`, `.github/`)
 
 ### Phase 1 — AWS Network Module (`modules/aws/network`)
 
@@ -167,7 +167,7 @@ africa-terraform-config/
 
 | Phase | Status |
 |---|---|
-| 0 — Project Foundation | Not started |
+| 0 — Project Foundation | Complete |
 | 1 — AWS Network Module | Not started |
 | 2 — Azure Network Module | Not started |
 | 3 — AWS Compute Modules | Not started |

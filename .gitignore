@@ -1,0 +1,33 @@
+# Local Terraform state, plans, and plugins
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform/
+crash.log
+crash.*.log
+
+# Provider lock files: committed for deployable stacks under examples/
+# (reproducible builds), ignored everywhere else.
+.terraform.lock.hcl
+!examples/**/.terraform.lock.hcl
+
+# Local variable files that may contain secrets.
+# Example tfvars meant to be shared should be named *.example.tfvars
+# or placed under examples/ and force-added.
+*.auto.tfvars
+secrets.tfvars
+
+# Override files (local testing only)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Editor and OS artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
