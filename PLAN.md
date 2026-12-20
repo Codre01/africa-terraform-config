@@ -91,10 +91,10 @@ africa-terraform-config/
 
 ### Phase 3 — AWS Compute Modules
 
-- [ ] 3.1 `modules/aws/compute-vm`: EC2 + Auto Scaling Group + ALB, IAM instance profile, user-data templating
-- [ ] 3.2 `modules/aws/kubernetes`: EKS cluster + managed node groups, IRSA, core addons
-- [ ] 3.3 `modules/aws/paas`: Elastic Beanstalk environment wired into the VPC
-- [ ] 3.4 Each module: validated variables, outputs, README, usage example
+- [x] 3.1 `modules/aws/compute-vm`: EC2 + Auto Scaling Group + ALB, IAM instance profile, user-data templating
+- [x] 3.2 `modules/aws/kubernetes`: EKS cluster + managed node groups, IRSA, core addons
+- [x] 3.3 `modules/aws/paas`: Elastic Beanstalk environment wired into the VPC
+- [x] 3.4 Each module: validated variables, outputs, README, usage example
 
 ### Phase 4 — Azure Compute Modules
 
@@ -170,7 +170,7 @@ africa-terraform-config/
 | 0 — Project Foundation | Complete |
 | 1 — AWS Network Module | Complete |
 | 2 — Azure Network Module | Complete |
-| 3 — AWS Compute Modules | Not started |
+| 3 — AWS Compute Modules | Complete |
 | 4 — Azure Compute Modules | Not started |
 | 5 — Data & Storage Modules | Not started |
 | 6 — Monitoring & Security Baseline | Not started |

@@ -36,6 +36,7 @@ Coming in Phase 8 (example environments). Until then, see
 - Terraform: see [`.terraform-version`](.terraform-version) and [`versions.tf`](versions.tf)
 - AWS provider: `~> 6.75`
 - AzureRM provider: `~> 5.16`
+- TLS provider: `~> 4.0` (used by the AWS kubernetes module for IRSA)
 
 ## Contributing
 

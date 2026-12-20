@@ -1,0 +1,50 @@
+#!/bin/bash
+set -euo pipefail
+
+# Default user-data template for the compute-vm module.
+# Rendered with templatefile(); available variables:
+#   name, app_port, health_check_path, plus any user_data_vars.
+# Starts a minimal Python HTTP server on ${app_port} that answers
+# ${health_check_path} with 200, so the ALB health check passes out of the box.
+
+cat > /opt/app-server.py <<'PYEOF'
+import http.server
+import socketserver
+
+PORT = ${app_port}
+HEALTH = "${health_check_path}"
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == HEALTH:
+            body = b"ok"
+        else:
+            body = b"hello from ${name}"
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+with socketserver.TCPServer(("", PORT), Handler) as httpd:
+    httpd.serve_forever()
+PYEOF
+
+cat > /etc/systemd/system/app-server.service <<'UNITEOF'
+[Unit]
+Description=Demo app server
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/app-server.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+UNITEOF
+
+systemctl daemon-reload
+systemctl enable --now app-server.service
