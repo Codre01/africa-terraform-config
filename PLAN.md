@@ -105,11 +105,11 @@ africa-terraform-config/
 
 ### Phase 5 — Data & Storage Modules
 
-- [ ] 5.1 AWS `database`: RDS (PostgreSQL/MySQL) — multi-AZ, encryption at rest, credentials via Secrets Manager
-- [ ] 5.2 AWS `storage`: S3 bucket — versioning, encryption, public access blocked
-- [ ] 5.3 Azure `database`: Azure Database for PostgreSQL/MySQL flexible server
-- [ ] 5.4 Azure `storage`: Storage account — private endpoints, encryption, soft delete
-- [ ] 5.5 Outputs formatted for direct wiring into the compute modules
+- [x] 5.1 AWS `database`: RDS (PostgreSQL/MySQL) — multi-AZ, encryption at rest, credentials via Secrets Manager
+- [x] 5.2 AWS `storage`: S3 bucket — versioning, encryption, public access blocked
+- [x] 5.3 Azure `database`: Azure Database for PostgreSQL/MySQL flexible server
+- [x] 5.4 Azure `storage`: Storage account — private endpoints, encryption, soft delete
+- [x] 5.5 Outputs formatted for direct wiring into the compute modules
 
 ### Phase 6 — Monitoring, Security & Compliance Baseline
 
@@ -172,7 +172,7 @@ africa-terraform-config/
 | 2 — Azure Network Module | Complete |
 | 3 — AWS Compute Modules | Complete |
 | 4 — Azure Compute Modules | Complete |
-| 5 — Data & Storage Modules | Not started |
+| 5 — Data & Storage Modules | Complete |
 | 6 — Monitoring & Security Baseline | Not started |
 | 7 — Multi-Region & Failover | Not started |
 | 8 — Example Environments | Not started |
