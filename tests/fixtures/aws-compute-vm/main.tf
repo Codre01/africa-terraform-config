@@ -47,11 +47,11 @@ module "compute" {
   app_security_group_id = module.network.app_security_group_id
   web_security_group_id = module.network.web_security_group_id
 
-  instance_type    = "t3.micro"
-  min_size         = 1
-  desired_capacity = 1
-  max_size         = 1
-  app_port         = 8080
+  instance_type     = "t3.micro"
+  min_size          = 1
+  desired_capacity  = 1
+  max_size          = 1
+  app_port          = 8080
   health_check_path = "/"
 
   tags = {

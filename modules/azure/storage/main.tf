@@ -14,7 +14,9 @@ resource "azurerm_storage_account" "this" {
   allow_nested_items_to_be_public = false
 
   # Public access stays enabled unless a private endpoint is requested.
-  public_network_access_enabled = var.enable_private_endpoint ? false : true
+  # (public_network_access supersedes the deprecated bool
+  # public_network_access_enabled, removed in AzureRM v6.)
+  public_network_access = var.enable_private_endpoint ? "Disabled" : "Enabled"
 
   blob_properties {
     delete_retention_policy {

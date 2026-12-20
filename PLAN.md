@@ -150,11 +150,11 @@ africa-terraform-config/
 
 ### Phase 11 — Documentation, Release & Community
 
-- [ ] 11.1 Full `README.md`: architecture diagrams, quick start per cloud
-- [ ] 11.2 `docs/`: region selection guide for Nigerian workloads, cost notes, failover guide
-- [ ] 11.3 `CHANGELOG.md` and semantic versioning policy
-- [ ] 11.4 Go-public checklist: `SECURITY.md`, issue templates, license headers
-- [ ] 11.5 Tag `v1.0.0`
+- [x] 11.1 Full `README.md`: architecture diagrams, quick start per cloud
+- [x] 11.2 `docs/`: region selection guide for Nigerian workloads, cost notes, failover guide
+- [x] 11.3 `CHANGELOG.md` and semantic versioning policy
+- [x] 11.4 Go-public checklist: `SECURITY.md`, issue templates, license headers
+- [x] 11.5 Tag `v1.0.0`
 
 ## 5. Commit Policy
 
@@ -178,6 +178,6 @@ africa-terraform-config/
 | 8 — Example Environments | Complete |
 | 9 — CI/CD Pipelines | Complete |
 | 10 — Testing & Quality Gates | Complete |
-| 11 — Documentation & Release | Not started |
+| 11 — Documentation & Release | Complete |
 
 Update this table and the ticket checkboxes as phases complete; each completed phase corresponds to one git commit.
