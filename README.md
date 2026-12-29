@@ -215,8 +215,7 @@ deviations are documented with inline ignores.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Development is tracked phase-by-phase
-in [PLAN.md](PLAN.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

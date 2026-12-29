@@ -1,7 +1,6 @@
 # Contributing to Africa Terraform Config
 
-Thank you for considering a contribution. This project is developed in phases
-tracked in [PLAN.md](PLAN.md); pick an open ticket or propose a new one via an
+Thank you for considering a contribution; pick an open ticket or propose a new one via an
 issue before starting large work.
 
 ## Branching

@@ -17,7 +17,6 @@ repository-settings actions only a maintainer can perform.
 - [x] Issue templates — bug report, feature request, blank issue, and a
       `config.yml` routing security reports to private advisories
 - [x] Pull request template — testing and security checklist
-- [x] `PLAN.md` — development plan with all phases complete
 
 ## License headers
 

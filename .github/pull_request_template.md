@@ -1,7 +1,6 @@
 ## Summary
 
-<!-- What does this PR change, and which PLAN.md ticket (if any) does it
-     close? -->
+<!-- What does this PR change-->
 
 ## Changes
 
