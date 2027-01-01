@@ -26,13 +26,13 @@ provider "aws" {
 }
 
 module "network" {
-  source = "git::https://github.com/<org>/africa-terraform-config.git//modules/aws/network"
+  source = "git::https://github.com/Codre01/africa-terraform-config.git//modules/aws/network"
 
   name = "myapp-prod"
 }
 
 module "kubernetes" {
-  source = "git::https://github.com/<org>/africa-terraform-config.git//modules/aws/kubernetes"
+  source = "git::https://github.com/Codre01/africa-terraform-config.git//modules/aws/kubernetes"
 
   name       = "myapp-prod"
   subnet_ids = module.network.private_subnet_ids
