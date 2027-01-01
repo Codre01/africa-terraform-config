@@ -23,7 +23,7 @@ provider "aws" {
 }
 
 module "storage" {
-  source = "git::https://github.com/<org>/africa-terraform-config.git//modules/aws/storage"
+  source = "git::https://github.com/Codre01/africa-terraform-config.git//modules/aws/storage"
 
   name = "myapp-prod-uploads" # becomes myapp-prod-uploads-<account ID>
 

@@ -25,7 +25,7 @@ provider "azurerm" {
 }
 
 module "network" {
-  source = "git::https://github.com/<org>/africa-terraform-config.git//modules/azure/network"
+  source = "git::https://github.com/Codre01/africa-terraform-config.git//modules/azure/network"
 
   name     = "myapp-prod"
   location = "southafricanorth"
@@ -34,7 +34,7 @@ module "network" {
 }
 
 module "storage" {
-  source = "git::https://github.com/<org>/africa-terraform-config.git//modules/azure/storage"
+  source = "git::https://github.com/Codre01/africa-terraform-config.git//modules/azure/storage"
 
   name                = "myappproduploads" # 3-24 lowercase alphanumerics, globally unique
   resource_group_name = module.network.resource_group_name

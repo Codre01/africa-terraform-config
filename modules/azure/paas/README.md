@@ -24,7 +24,7 @@ provider "azurerm" {
 }
 
 module "network" {
-  source = "git::https://github.com/<org>/africa-terraform-config.git//modules/azure/network"
+  source = "git::https://github.com/Codre01/africa-terraform-config.git//modules/azure/network"
 
   name     = "myapp-prod"
   location = "southafricanorth"
@@ -33,7 +33,7 @@ module "network" {
 }
 
 module "paas" {
-  source = "git::https://github.com/<org>/africa-terraform-config.git//modules/azure/paas"
+  source = "git::https://github.com/Codre01/africa-terraform-config.git//modules/azure/paas"
 
   name                = "myapp-prod" # must be globally unique in Azure
   resource_group_name = module.network.resource_group_name

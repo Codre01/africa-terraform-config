@@ -29,7 +29,7 @@ provider "aws" {
 }
 
 module "monitoring" {
-  source = "git::https://github.com/<org>/africa-terraform-config.git//modules/aws/monitoring"
+  source = "git::https://github.com/Codre01/africa-terraform-config.git//modules/aws/monitoring"
 
   name = "myapp-prod"
 

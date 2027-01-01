@@ -28,13 +28,13 @@ provider "aws" {
 }
 
 module "network" {
-  source = "git::https://github.com/<org>/africa-terraform-config.git//modules/aws/network"
+  source = "git::https://github.com/Codre01/africa-terraform-config.git//modules/aws/network"
 
   name = "myapp-prod"
 }
 
 module "compute" {
-  source = "git::https://github.com/<org>/africa-terraform-config.git//modules/aws/compute-vm"
+  source = "git::https://github.com/Codre01/africa-terraform-config.git//modules/aws/compute-vm"
 
   name                  = "myapp-prod"
   vpc_id                = module.network.vpc_id

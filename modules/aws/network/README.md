@@ -33,7 +33,7 @@ provider "aws" {
 }
 
 module "network" {
-  source = "git::https://github.com/<org>/africa-terraform-config.git//modules/aws/network"
+  source = "git::https://github.com/Codre01/africa-terraform-config.git//modules/aws/network"
 
   name     = "myapp-prod"
   vpc_cidr = "10.0.0.0/16"

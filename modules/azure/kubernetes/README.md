@@ -30,14 +30,14 @@ provider "azurerm" {
 }
 
 module "network" {
-  source = "git::https://github.com/<org>/africa-terraform-config.git//modules/azure/network"
+  source = "git::https://github.com/Codre01/africa-terraform-config.git//modules/azure/network"
 
   name     = "myapp-prod"
   location = "southafricanorth"
 }
 
 module "kubernetes" {
-  source = "git::https://github.com/<org>/africa-terraform-config.git//modules/azure/kubernetes"
+  source = "git::https://github.com/Codre01/africa-terraform-config.git//modules/azure/kubernetes"
 
   name                = "myapp-prod"
   resource_group_name = module.network.resource_group_name

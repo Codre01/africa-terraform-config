@@ -25,7 +25,7 @@ provider "azurerm" {
 }
 
 module "monitoring" {
-  source = "git::https://github.com/<org>/africa-terraform-config.git//modules/azure/monitoring"
+  source = "git::https://github.com/Codre01/africa-terraform-config.git//modules/azure/monitoring"
 
   name                = "myapp-prod"
   resource_group_name = module.network.resource_group_name
@@ -43,7 +43,7 @@ module "monitoring" {
 
 # Wire the workspace into AKS monitoring:
 module "kubernetes" {
-  source = "git::https://github.com/<org>/africa-terraform-config.git//modules/azure/kubernetes"
+  source = "git::https://github.com/Codre01/africa-terraform-config.git//modules/azure/kubernetes"
 
   # ...
   log_analytics_workspace_id = module.monitoring.workspace_resource_id

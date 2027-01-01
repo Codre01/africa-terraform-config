@@ -24,13 +24,13 @@ provider "aws" {
 }
 
 module "network" {
-  source = "git::https://github.com/<org>/africa-terraform-config.git//modules/aws/network"
+  source = "git::https://github.com/Codre01/africa-terraform-config.git//modules/aws/network"
 
   name = "myapp-prod"
 }
 
 module "paas" {
-  source = "git::https://github.com/<org>/africa-terraform-config.git//modules/aws/paas"
+  source = "git::https://github.com/Codre01/africa-terraform-config.git//modules/aws/paas"
 
   name                = "myapp-prod"
   solution_stack_name = "64bit Amazon Linux 2023 v4.x running Python 3.12"
